@@ -479,6 +479,17 @@ SOFTWARE.
 </style>
 </head>
 <body data-recipient="康粤">
+<script>
+(function(){
+  var map={zhangzhiyu:'张知榆',yangjiaqing:'杨佳晴',chenmin:'陈敏',dajia:'大家'};
+  var key=decodeURIComponent((location.hash||'').replace(/^#\/?/,'')).trim();
+  var name=map[key.toLowerCase()]||'';
+  if(!name){try{var q=new URLSearchParams(location.search).get('to');if(q)name=q;}catch(e){}}
+  if(!name&&key&&!/^[a-z]+$/.test(key.toLowerCase()))name=key;
+  if(name){document.body.dataset.recipient=name;}
+})();
+</script>
+
 <canvas id="scene"></canvas>
 <div id="giftStage">
   <p class="dedication">A Gift for You</p>
